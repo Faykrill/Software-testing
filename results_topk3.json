@@ -1,0 +1,310 @@
+[
+  {
+    "question": "Для каких трёх сценариев необходимо написать требования на языке Gherkin в рамках первой лабораторной работы?",
+    "reference": "Для сценариев: банкомат (попытка снятия суммы, превышающей баланс), аутентификация (блокировка аккаунта после 3 неудачных попыток) и кофемашина (нехватка молока для приготовления капучино).",
+    "lab": "BDD",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 6.39
+      },
+      {
+        "title": "Цель",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 4.69
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 2.67
+      }
+    ],
+    "answer": "Информации недостаточно",
+    "context_recall": 0.0,
+    "faithfulness": 1.0,
+    "judge_score": 0,
+    "judge_explanation": "Ответ ассистента не содержит требуемых сценариев и не соответствует вопросу, что является существенной ошибкой."
+  },
+  {
+    "question": "Какой инструмент используется в первой лабораторной для настройки Pre-commit хука и в чём его суть?",
+    "reference": "Используется pre-commit. Он автоматически запускает тесты behave перед коммитом и отклоняет коммит, если тесты падают.",
+    "lab": "BDD",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Цель",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 6.27
+      },
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 5.38
+      },
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 4.85
+      }
+    ],
+    "answer": "Информации недостаточно. В приведённых фрагментах упоминается, что в первой лабораторной работе (по BDD) необходимо «автоматизировать запуск тестов с применением Pre-commit хука» и «настроить Pre-commit хук для запуска behave», однако не указано, какой именно инструмент используется для его настройки.",
+    "context_recall": 0.75,
+    "faithfulness": 0.8,
+    "judge_score": 1,
+    "judge_explanation": "Ответ ассистента неполный, так как он не называет инструмент 'pre-commit', который прямо указан в эталоне, хотя и верно описывает суть его настройки для запуска тестов behave."
+  },
+  {
+    "question": "Какие основные критерии успешной сдачи первой лабораторной работы?",
+    "reference": "Наличие трёх .feature файлов, реализованная логика на Python, работающие шаги behave, успешное прохождение всех тестов, отклонение коммита при падающих тестах.",
+    "lab": "BDD",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 1.84
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 1.22
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 1.01
+      }
+    ],
+    "answer": "Основные критерии успешной сдачи первой лабораторной работы, согласно приведённым фрагментам, включают:\n\n1. **Описание поведения на Gherkin**: необходимо подготовить три отдельных `.feature`-файла с описанием следующих сценариев:\n   - попытка снятия суммы в банкомате, превышающей баланс;\n   - блокировка аккаунта после трёх неудачных попыток входа;\n   - нехватка молока в кофемашине для приготовления капучино.\n\n2. **Реализация логики на Python**: требуется реализовать минимально необходимую логику на Python, чтобы описанное поведение работало корректно для всех трёх сценариев.\n\n3. **Реализация тестов в виде шагов behave**: нужно написать шаги для проверки сценариев с использованием фреймворка behave.\n\n4. **Успешное прохождение тестов**: все тесты должны успешно проходить при запуске команды `behave`.\n\n5. **Настройка Git и pre-commit хука**:\n   - создать локальный Git-репозиторий;\n   - настроить pre-commit хук для автоматического запуска `behave` перед коммитом;\n   - продемонстрировать, что при попытке сделать коммит с изменениями, из-за которых не все тесты проходят, коммит отклоняется.\n\nЭти критерии полностью соответствуют требованиям, перечисленным в разделе «Критерии приема работы» для лабораторной работы по BDD (фрагмент 3), а также в разделе «Задания» (фрагмент 1).",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью и точно соответствует эталонному ответу, детализируя каждый из пяти критериев успешной сдачи лабораторной работы."
+  },
+  {
+    "question": "Какие два сервиса необходимо разработать во второй лабораторной работе и как они взаимодействуют?",
+    "reference": "Сервис orders (принимает заказ, сохраняет в PostgreSQL, отправляет событие в Kafka) и сервис notifications (слушает Kafka и логирует информацию о новом заказе).",
+    "lab": "Integration",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 6.65
+      },
+      {
+        "title": "Нагрузочное тестирование с моделированием бизнес-потока (Locust)",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 3.63
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 3.52
+      }
+    ],
+    "answer": "Необходимо разработать два сервиса: **orders** и **notifications**.\n\nИх взаимодействие происходит следующим образом:\n1. Сервис **orders** принимает заказ, сохраняет его в базу данных (PostgreSQL) и отправляет событие о новом заказе в очередь Kafka.\n2. Сервис **notifications** прослушивает очередь Kafka, получает события о новых заказах и логгирует информацию.",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью совпадает с эталонным по смыслу, корректно называя оба сервиса и детально описывая их взаимодействие через PostgreSQL и Kafka."
+  },
+  {
+    "question": "Какая библиотека используется во второй лабораторной для генерации случайных тестовых данных и для какой модели?",
+    "reference": "Библиотека factory-boy используется для генерации случайных названий (item_name) и количества (quantity) для модели Order.",
+    "lab": "Integration",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 9.85
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 9.05
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 2.34
+      }
+    ],
+    "answer": "Во второй лабораторной работе для генерации случайных тестовых данных используется библиотека **factory-boy**. Она применяется для создания фабрики для модели **Order**.",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью совпадает с эталонным, так как верно указывает и библиотеку factory-boy, и модель Order, для которой она применяется."
+  },
+  {
+    "question": "Почему во второй лабораторной работе запрещено использовать локально установленные PostgreSQL или Kafka?",
+    "reference": "Чтобы тест не зависел от внешних сервисов. Необходимо использовать Testcontainers для создания изолированных тестовых окружений внутри Docker.",
+    "lab": "Integration",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 10.14
+      },
+      {
+        "title": "Цель",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 3.04
+      },
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 2.94
+      }
+    ],
+    "answer": "На основе предоставленных фрагментов можно дать следующий ответ.\n\nЗапрет на использование локально установленных PostgreSQL или Kafka обусловлен требованием, чтобы тест не зависел от внешних сервисов. Вместо этого необходимо использовать Testcontainers. Это напрямую указано в **[Фрагменте 1]** в критериях приёма работы.\n\nЦель такого подхода, как следует из **[Фрагмента 2]**, — познакомиться с фреймворком Testcontainers и техникой использования изолированных окружений. Это обеспечивает воспроизводимость и изоляцию тестового окружения, что является ключевой практикой в тестировании.",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью совпадает с эталонным по смыслу, так как он точно указывает на необходимость независимости от внешних сервисов и использование Testcontainers для создания изолированных окружений."
+  },
+  {
+    "question": "Какие инструменты используются для проведения нагрузочного и стресс-тестирования в третьей лабораторной?",
+    "reference": "Locust (на Python) для нагрузочного тестирования с моделированием бизнес-потока и K6 (на JavaScript) для стресс-тестирования.",
+    "lab": "Load",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Цель",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 5.32
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 3.57
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 3.0
+      }
+    ],
+    "answer": "Для проведения нагрузочного и стресс-тестирования в третьей лабораторной работе используются инструменты Locust (на Python) и K6 (на JavaScript).",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью совпадает с эталонным по смыслу, так как он верно указывает оба инструмента (Locust и K6) и их языки программирования, что делает его верным и полным."
+  },
+  {
+    "question": "Какие задачи (с весами) должны быть добавлены в класс BlogUser для Locust?",
+    "reference": "Сценарий публикации поста и чтения по id (вес 1), чтение всех постов (вес 5), чтение поста с id=1 (вес 3).",
+    "lab": "Load",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Нагрузочное тестирование с моделированием бизнес-потока (Locust)",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 10.38
+      },
+      {
+        "title": "Stress-тестирование с проверками (K6)",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 3.53
+      },
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 3.42
+      }
+    ],
+    "answer": "На основе Фрагмента 1, в класс `BlogUser` для Locust должны быть добавлены следующие задачи с указанными весами:\n\n- Сценарий с публикацией поста и чтением его по id (как одна задача): **1**\n- Чтение всех постов (GET /posts): **5**\n- Чтение поста с id=1 (GET /posts/1): **3**",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью совпадает с эталонным по составу задач и их весам, являясь верным и полным."
+  },
+  {
+    "question": "Какие строгие критерии прохождения стресс-теста заданы для K6?",
+    "reference": "Доля проваленных проверок (checks) < 1%, p95 для GET /posts < 500 мс, p95 для POST /posts < 2000 мс.",
+    "lab": "Load",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Stress-тестирование с проверками (K6)",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 7.6
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 2.37
+      },
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 2.26
+      }
+    ],
+    "answer": "Строгие критерии прохождения стресс-теста для K6, согласно приведённому фрагменту, следующие:\n- доля проваленных проверок (checks) должна быть менее 1% (checks < 0.01);\n- 95-й перцентиль времени отклика (p95) для GET /posts должен быть менее 500 мс;\n- 95-й перцентиль времени отклика (p95) для POST /posts должен быть менее 2000 мс.",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью и точно соответствует эталонному, перечисляя все три строгих критерия без ошибок и искажений."
+  },
+  {
+    "question": "В каких лабораторных работах требуется автоматизация тестов и какие технологии для этого применяются?",
+    "reference": "В первой (BDD) используется Pre-commit для автозапуска behave. В третьей (Нагрузочное тестирование) используется Locust и K6 для автоматического создания нагрузки по заданным профилям.",
+    "lab": "Multiple",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 2.48
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/load-testing",
+        "score": 2.34
+      },
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 2.13
+      }
+    ],
+    "answer": "Автоматизация тестов требуется в двух лабораторных работах: «Интеграционное тестирование» и «Нагрузочное тестирование».\n\n**1. Интеграционное тестирование**\n*   **Цель:** Проверка взаимодействия сервисов `orders` и `notifications` через базу данных PostgreSQL и очередь Kafka.\n*   **Технологии и требования:**\n    *   **Фреймворк:** `pytest`.\n    *   **Изоляция от внешних сервисов:** Использование `Testcontainers` для запуска локальных экземпляров PostgreSQL и Kafka, чтобы тест не зависел от их ручной установки.\n    *   **Генерация данных:** Библиотека `factory-boy` для создания тестовых сущностей (модель `Order` с полями `id`, `item_name`, `quantity`) без хардкода.\n    *   **Сценарий теста:** Запись в БД -> отправка сообщения в Kafka -> чтение сообщения из Kafka.\n\n**2. Нагрузочное тестирование**\n*   **Цель:** Проверка производительности системы под нагрузкой.\n*   **Технологии и требования:**\n    *   **Инструменты:** `Locust` (сценарии на Python) и `K6` (сценарии на JavaScript).\n    *   **Требование к реализации:** Наличие двух отдельных файлов сценариев (для Locust и K6).\n    *   **Визуализация и запуск:** Возможность студента запустить веб-интерфейс `Locust` для проведения теста.",
+    "context_recall": 0.5,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью верен и подробен: он правильно определил обе лабораторные работы, требующие автоматизации, и детально описал применённые технологии и сценарии, что делает его даже более полным, чем эталонный."
+  },
+  {
+    "question": "Какие инструменты для работы с очередями сообщений и базами данных встречаются в описании лабораторных работ и в каких именно?",
+    "reference": "Apache Kafka и PostgreSQL используются во второй лабораторной работе (Интеграционное тестирование) для взаимодействия сервисов orders и notifications.",
+    "lab": "Multiple",
+    "top_k": 3,
+    "retrieved_chunks": [
+      {
+        "title": "Задания",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 10.73
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/integration-testing",
+        "score": 6.81
+      },
+      {
+        "title": "Критерии приема работы",
+        "source": "https://wiki.pmifi.ru/disciplines/testing/laboratory-works/bdd",
+        "score": 4.56
+      }
+    ],
+    "answer": "В описании лабораторных работ встречаются следующие инструменты для работы с очередями сообщений и базами данных:\n\n1. **Kafka** — используется в качестве очереди сообщений.\n    * В задании по интеграционному тестированию (Фрагмент 1) сервис `orders` отправляет событие о новом заказе в очередь Kafka, а сервис `notifications` прослушивает эту очередь.\n    * В критериях приёма этой же работы (Фрагмент 2) указано, что тест должен проверять сценарий, включающий отправку сообщения в Kafka и его чтение.\n\n2. **PostgreSQL** — используется в качестве базы данных.\n    * В задании по интеграционному тестированию (Фрагмент 1) сервис `orders` сохраняет заказ в базу данных PostgreSQL.\n    * В критериях приёма этой работы (Фрагмент 2) указано, что тест должен проверять сценарий, включающий запись в БД.\n\n3. **SQLAlchemy** — используется как инструмент для работы с базой данных (ORM).\n    * В задании по интеграционному тестированию (Фрагмент 1) требуется описать модель `Order` с помощью SQLAlchemy.\n\n4. **Testcontainers** — инструмент для запуска временных экземпляров баз данных и очередей сообщений для тестирования.\n    * В критериях приёма работы по интеграционному тестированию (Фрагмент 2) указано, что тест не должен зависеть от внешних сервисов и необходимо использовать Testcontainers для локального запуска PostgreSQL и Kafka.\n\nТаким образом, в лабораторных работах используются **PostgreSQL** (с **SQLAlchemy**) для базы данных и **Kafka** для очереди сообщений, а для их изоляции в тестах применяется **Testcontainers**.",
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "judge_score": 2,
+    "judge_explanation": "Ответ ассистента полностью соответствует эталонному по смыслу, так как верно определяет Kafka и PostgreSQL как инструменты во второй лабораторной работе, и при этом является более полным, добавляя детали об использовании SQLAlchemy и Testcontainers."
+  }
+]
