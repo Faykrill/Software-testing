@@ -1,0 +1,110 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-backend:
+    name: Backend Unit Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+        
+    - name: Install dependencies
+      run: |
+        cd backend
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Run unit tests with coverage
+      run: |
+        cd backend
+        pytest --cov=app --cov-report=term-missing --cov-report=html --cov-branch -v
+        
+    - name: Upload coverage report
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: backend-coverage-report
+        path: backend/htmlcov/
+        retention-days: 7
+
+  test-contract-consumer:
+    name: Contract Tests (Consumer)
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+        
+    - name: Install dependencies
+      run: |
+        cd frontend-streamlit
+        python -m pip install --upgrade pip
+        pip install pact-python requests pytest
+        
+    - name: Create pacts directory
+      run: |
+        mkdir -p frontend-streamlit/pacts
+        
+    - name: Run consumer contract tests
+      run: |
+        cd frontend-streamlit
+        pytest tests/test_contract_consumer.py -v
+        
+    - name: Upload pact file
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: pact-file
+        path: frontend-streamlit/pacts/
+        retention-days: 7
+
+  test-e2e:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+        
+    - name: Install backend dependencies
+      run: |
+        cd backend
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Install frontend dependencies
+      run: |
+        cd frontend-streamlit
+        pip install streamlit requests pact-python
+        
+    - name: Install E2E dependencies
+      run: |
+        cd e2e
+        pip install playwright pytest-playwright
+        playwright install --with-deps chromium
+        
+    - name: Run E2E tests
+      run: |
+        pytest e2e/test_main_scenario.py -v
